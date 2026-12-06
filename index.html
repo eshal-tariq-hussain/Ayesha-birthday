@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>For Ayeshu ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="balloon-field" aria-hidden="true"></div>
+  <div class="progress"><span id="progressBar"></span></div>
+
+  <main>
+    <!-- PAGE 1: birthday PIN -->
+    <section class="page active pin-page" id="page1">
+      <div class="sticker star">✦</div>
+      <div class="eyebrow">A tiny surprise is waiting</div>
+      <div class="lock-icon">🔐</div>
+      <h1>Hey, <span>Ayeshu</span>!</h1>
+      <p class="lead">Before you enter this little world, prove that today's all about you.</p>
+      <div class="pin-label">ENTER YOUR BIRTHDAY</div>
+      <div class="pin-display" id="pinDisplay" aria-label="Birthday PIN">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <div class="keypad" id="keypad">
+        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+        <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+        <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+        <button class="utility" data-key="clear">CLEAR</button><button data-key="0">0</button><button class="utility" data-key="back">⌫</button>
+      </div>
+      <p class="hint" id="pinHint">Use the 4-digit day and month code set by your friend ♡</p>
+      <button class="text-button" id="pinEnter">Unlock my surprise <span>→</span></button>
+    </section>
+
+    <!-- PAGE 2: are you ready? -->
+    <section class="page ready-page" id="page2">
+      <div class="eyebrow">Just one tiny question...</div>
+      <div class="big-emoji">🎈</div>
+      <h1>Are you ready<br>for your surprise?</h1>
+      <p class="lead">Because I made a little something, just for you.</p>
+      <div class="choice-row">
+        <button class="primary-btn" id="yesBtn">YES, LET'S GO! ✦</button>
+        <button class="outline-btn" id="noBtn">Not yet 🙈</button>
+      </div>
+      <p class="hint" id="readyHint" aria-live="polite">Choose wisely, birthday girl.</p>
+    </section>
+
+    <!-- PAGE 3: scrapbook memories -->
+    <section class="page memories-page" id="page3">
+      <div class="eyebrow">A little scrapbook of us</div>
+      <h1>Little moments,<br><span>big memories.</span></h1>
+      <p class="lead">A few snapshots that make me smile every time.</p>
+      <div class="scrapbook">
+        <div class="tape tape-one"></div><div class="tape tape-two"></div>
+        <figure class="photo photo-one"><img src="images/pic1.jpeg" alt="A favourite memory"><figcaption>one for the memory box ♡</figcaption></figure>
+        <figure class="photo photo-two"><img src="images/pic2.jpeg" alt="A favourite memory"><figcaption>my favourite kind of chaos</figcaption></figure>
+        <figure class="photo photo-three"><img src="images/pic3.jpeg" alt="A favourite memory"><figcaption>this day >>> </figcaption></figure>
+        <figure class="photo photo-four"><img src="images/pic4.jpeg" alt="A favourite memory"><figcaption>more memories, please!</figcaption></figure>
+        <span class="scrap-flower">✿</span><span class="scrap-heart">♥</span>
+      </div>
+      <div class="message-paper">
+        <div class="paper-label">A note for you</div>
+        <p id="personalMessage">[Write your own birthday message for Ayeshu here. Open script.js and replace the text in PERSONAL_MESSAGE.]</p>
+      </div>
+      <button class="primary-btn next-btn" data-next="4">NEXT PAGE <span>→</span></button>
+    </section>
+
+    <!-- PAGE 4: four wishes / promises -->
+    <section class="page wishes-page" id="page4">
+      <div class="eyebrow">Your wish is my command (well... four of them)</div>
+      <div class="big-emoji">🪄</div>
+      <h1>Four things you'd<br>like me to do?</h1>
+      <p class="lead">Anything at all — a treat, a plan, a favour, or something silly. Your birthday wish list starts here.</p>
+      <form id="wishesForm" class="wish-form">
+        <label><span>01</span><input name="wish1" maxlength="140" placeholder="One thing you want me to do..." required></label>
+        <label><span>02</span><input name="wish2" maxlength="140" placeholder="Another little wish..." required></label>
+        <label><span>03</span><input name="wish3" maxlength="140" placeholder="Something fun maybe..." required></label>
+        <label><span>04</span><input name="wish4" maxlength="140" placeholder="Your last birthday wish..." required></label>
+        <button class="primary-btn submit-btn" type="submit">SUBMIT MY WISHES ✦</button>
+      </form>
+      <p class="hint" id="wishStatus" aria-live="polite">I'll do my best to make these happen. ♡</p>
+    </section>
+
+    <!-- PAGE 5: describe her -->
+    <section class="page describe-page" id="page5">
+      <div class="eyebrow">Now, a very important question</div>
+      <div class="big-emoji">💛</div>
+      <h1>Describe yourself<br>in one line.</h1>
+      <p class="lead">No being shy, Ayeshu. I want to know how you see the wonderful person you are.</p>
+      <form id="describeForm" class="describe-form">
+        <input id="description" name="description" maxlength="180" placeholder="I am..." required>
+        <button class="primary-btn" type="submit">THAT'S ME ✦</button>
+      </form>
+      <p class="hint" id="describeStatus" aria-live="polite"></p>
+      <button class="text-button next-btn" data-next="6">Continue <span>→</span></button>
+    </section>
+
+    <!-- PAGE 6: reasons -->
+    <section class="page reasons-page" id="page6">
+      <div class="eyebrow">A few reminders, just because</div>
+      <h1>Reasons you're<br><span>one of a kind.</span></h1>
+      <p class="lead">Tap each little card to turn it over.</p>
+      <div class="reason-grid">
+        <button class="reason-card"><span class="front">01<br>✦</span><span class="back">Your laugh makes everything lighter.</span></button>
+        <button class="reason-card"><span class="front">02<br>♡</span><span class="back">You make ordinary days feel special.</span></button>
+        <button class="reason-card"><span class="front">03<br>✿</span><span class="back">You are wonderfully, unapologetically you.</span></button>
+        <button class="reason-card"><span class="front">04<br>★</span><span class="back">Life is better with you in it.</span></button>
+      </div>
+      <button class="primary-btn next-btn" data-next="7">ONE LAST SURPRISE <span>→</span></button>
+    </section>
+
+    <!-- PAGE 7: finale -->
+    <section class="page finale-page" id="page7">
+      <div class="eyebrow">The world got luckier the day you arrived</div>
+      <div class="cake">🎂</div>
+      <h1>HAPPY BIRTHDAY,<br><span>AYESHU!</span></h1>
+      <p class="lead">May this year bring you loud laughter, soft days, brave dreams, unexpected adventures, and every bit of happiness you deserve.</p>
+      <button class="primary-btn" id="celebrateBtn">MAKE SOME MAGIC ✦</button>
+      <p class="final-note" id="finalNote">A little website, with a whole lot of love. 💛</p>
+      <button class="text-button" id="restartBtn">Start the surprise again ↺</button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
